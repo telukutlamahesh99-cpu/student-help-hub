@@ -3,15 +3,16 @@
 // STUDENT REGISTRATION AND LOGIN
 // ==========================================
 
+// Load .env before anything else
+require("dotenv").config();
+
+const path = require("path");
 const express = require("express");
 const cors = require("cors");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
-const dotenv = require("dotenv");
 
 const db = require("./database");
-
-dotenv.config();
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -27,6 +28,9 @@ if (!JWT_SECRET) {
 
 app.use(cors());
 app.use(express.json({ limit: "1mb" }));
+
+// Serve the frontend (index.html, script.js, style.css)
+app.use(express.static(path.join(__dirname, "../public")));
 
 // ==========================================
 // AUTHENTICATION MIDDLEWARE
@@ -55,7 +59,7 @@ function authenticateToken(req, res, next) {
   }
 }
 
-// Admin-only protection for future admin APIs
+// Admin-only protection for admin APIs
 function requireAdmin(req, res, next) {
   if (req.user.role !== "admin") {
     return res.status(403).json({
@@ -66,14 +70,6 @@ function requireAdmin(req, res, next) {
 
   next();
 }
-
-// ==========================================
-// HOME ROUTE
-// ==========================================
-
-app.get("/", (req, res) => {
-  res.send("Student Help Hub Backend is Running!");
-});
 
 // ==========================================
 // DATABASE HEALTH CHECK
@@ -125,6 +121,13 @@ app.post("/api/auth/register", async (req, res) => {
       });
     }
 
+    if (username.includes("@")) {
+      return res.status(400).json({
+        success: false,
+        message: "Username cannot contain @.",
+      });
+    }
+
     if (password.length < 8) {
       return res.status(400).json({
         success: false,
@@ -140,9 +143,9 @@ app.post("/api/auth/register", async (req, res) => {
     const existingUser = db
       .prepare(
         `
-            SELECT id FROM users
-            WHERE username = ?
-               OR (? IS NOT NULL AND email = ?)
+        SELECT id FROM users
+        WHERE username = ?
+           OR (? IS NOT NULL AND email = ?)
         `,
       )
       .get(cleanUsername, cleanEmail, cleanEmail);
@@ -160,9 +163,9 @@ app.post("/api/auth/register", async (req, res) => {
     const result = db
       .prepare(
         `
-            INSERT INTO users
-            (name, username, email, password_hash, role)
-            VALUES (?, ?, ?, ?, 'student')
+        INSERT INTO users
+        (name, username, email, password_hash, role)
+        VALUES (?, ?, ?, ?, 'student')
         `,
       )
       .run(cleanName, cleanUsername, cleanEmail, passwordHash);
@@ -191,8 +194,6 @@ app.post("/api/auth/admin-register", async (req, res) => {
     const { name, username, email, password, registrationCode } = req.body;
 
     const adminCode = process.env.ADMIN_REGISTRATION_CODE;
-    console.log("Admin code loaded:", JSON.stringify(adminCode));
-    console.log("Entered code:", JSON.stringify(registrationCode));
 
     if (!adminCode) {
       return res.status(500).json({
@@ -222,6 +223,13 @@ app.post("/api/auth/admin-register", async (req, res) => {
       });
     }
 
+    if (username.includes("@")) {
+      return res.status(400).json({
+        success: false,
+        message: "Username cannot contain @.",
+      });
+    }
+
     if (password.length < 12) {
       return res.status(400).json({
         success: false,
@@ -236,9 +244,9 @@ app.post("/api/auth/admin-register", async (req, res) => {
     const existingAdmin = db
       .prepare(
         `
-            SELECT id FROM users
-            WHERE username = ?
-               OR (? IS NOT NULL AND email = ?)
+        SELECT id FROM users
+        WHERE username = ?
+           OR (? IS NOT NULL AND email = ?)
         `,
       )
       .get(cleanUsername, cleanEmail, cleanEmail);
@@ -255,9 +263,9 @@ app.post("/api/auth/admin-register", async (req, res) => {
     const result = db
       .prepare(
         `
-            INSERT INTO users
-            (name, username, email, password_hash, role)
-            VALUES (?, ?, ?, ?, 'admin')
+        INSERT INTO users
+        (name, username, email, password_hash, role)
+        VALUES (?, ?, ?, ?, 'admin')
         `,
       )
       .run(cleanName, cleanUsername, cleanEmail, passwordHash);
@@ -286,11 +294,11 @@ app.get("/api/admin/students", authenticateToken, requireAdmin, (req, res) => {
     const students = db
       .prepare(
         `
-                SELECT id, name, username, email, created_at
-                FROM users
-                WHERE role = 'student'
-                ORDER BY created_at DESC
-            `,
+        SELECT id, name, username, email, created_at
+        FROM users
+        WHERE role = 'student'
+        ORDER BY created_at DESC
+        `,
       )
       .all();
 
@@ -324,8 +332,8 @@ app.post("/api/auth/login", async (req, res) => {
     const account = db
       .prepare(
         `
-            SELECT * FROM users
-            WHERE username = ? OR email = ?
+        SELECT * FROM users
+        WHERE username = ? OR email = ?
         `,
       )
       .get(username.trim(), username.trim().toLowerCase());
@@ -390,9 +398,9 @@ app.get("/api/auth/me", authenticateToken, (req, res) => {
     const user = db
       .prepare(
         `
-            SELECT id, name, username, email, role, created_at
-            FROM users
-            WHERE id = ?
+        SELECT id, name, username, email, role, created_at
+        FROM users
+        WHERE id = ?
         `,
       )
       .get(req.user.id);
@@ -422,13 +430,7 @@ app.get("/api/auth/me", authenticateToken, (req, res) => {
 
 app.get("/api/subjects", (req, res) => {
   try {
-    const subjects = db
-      .prepare(
-        `
-            SELECT * FROM subjects ORDER BY name
-        `,
-      )
-      .all();
+    const subjects = db.prepare("SELECT * FROM subjects ORDER BY name").all();
 
     res.json({
       success: true,
@@ -449,9 +451,6 @@ app.get("/api/subjects", (req, res) => {
 app.listen(PORT, () => {
   console.log("----------------------------------");
   console.log("Student Help Hub Backend Started!");
-  console.log(`Server: http://localhost:${PORT}`);
-  console.log("Student registration API: Ready");
-  console.log("Student login API: Ready");
-  console.log("Authentication: Ready");
+  console.log(`Server running on port ${PORT}`);
   console.log("----------------------------------");
 });
