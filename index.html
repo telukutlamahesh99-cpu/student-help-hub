@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Help Hub</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <!-- STUDENT LOGIN -->
+    <section id="loginPage" class="auth-page">
+      <div class="auth-image">
+        <div>
+          <h1>Student Help Hub</h1>
+          <p>Your learning journey starts here.</p>
+          <h2>Learn. Practice. Achieve.</h2>
+        </div>
+      </div>
+
+      <div class="auth-box">
+        <h2>Welcome Back!</h2>
+        <p>Login to your student account</p>
+
+        <div class="auth-tabs">
+          <button id="loginTab" class="active" type="button">Login</button>
+          <button id="registerTab" type="button">Register</button>
+        </div>
+
+        <form id="loginForm">
+          <label>Email Address</label>
+          <input
+            type="email"
+            id="loginEmail"
+            required
+            autocomplete="username"
+            placeholder="Enter email"
+          />
+
+          <label>Password</label>
+          <input
+            type="password"
+            id="loginPassword"
+            required
+            autocomplete="current-password"
+            placeholder="Enter password"
+          />
+
+          <label class="check-label">
+            <input type="checkbox" id="showPassword" />
+            Show Password
+          </label>
+
+          <button class="primary-btn" type="submit">Login</button>
+          <p id="loginMessage" class="message"></p>
+        </form>
+
+        <form id="registerForm" hidden>
+          <label>Full Name</label>
+          <input
+            type="text"
+            id="registerName"
+            required
+            autocomplete="name"
+            placeholder="Enter full name"
+          />
+
+          <label>Email Address</label>
+          <input
+            type="email"
+            id="registerEmail"
+            required
+            autocomplete="email"
+            placeholder="Enter email"
+          />
+
+          <label>Password</label>
+          <input
+            type="password"
+            id="registerPassword"
+            required
+            minlength="6"
+            autocomplete="new-password"
+            placeholder="Minimum 6 characters"
+          />
+
+          <label>Confirm Password</label>
+          <input
+            type="password"
+            id="confirmPassword"
+            required
+            autocomplete="new-password"
+            placeholder="Confirm password"
+          />
+
+          <button class="primary-btn" type="submit">Create Account</button>
+          <p id="registerMessage" class="message"></p>
+        </form>
+
+        <button id="adminEntryButton" class="admin-entry" type="button">
+          Admin Login
+        </button>
+      </div>
+    </section>
+
+    <!-- ADMIN LOGIN AND REGISTRATION -->
+    <section id="adminLoginSection" class="auth-page" hidden>
+      <div class="auth-box admin-box">
+        <div id="adminLoginBox">
+          <h2>Administrator Login</h2>
+          <p>Access the administration dashboard</p>
+
+          <form id="adminLoginForm">
+            <label>Username</label>
+            <input
+              id="adminUsername"
+              type="text"
+              required
+              autocomplete="username"
+              placeholder="Admin username"
+            />
+
+            <label>Password</label>
+            <div class="password-wrapper">
+              <input
+                id="adminPassword"
+                type="password"
+                required
+                autocomplete="current-password"
+                placeholder="Admin password"
+              />
+              <button
+                type="button"
+                class="show-password-btn"
+                data-password="adminPassword"
+              >
+                Show
+              </button>
+            </div>
+
+            <button class="primary-btn" type="submit">Admin Login</button>
+            <p id="adminMessage" class="message"></p>
+          </form>
+
+          <button id="showAdminRegister" class="secondary-btn" type="button">
+            Create Admin Account
+          </button>
+
+          <button id="backToStudentLogin" class="secondary-btn" type="button">
+            Back to Student Login
+          </button>
+        </div>
+
+        <!-- ADMIN REGISTRATION -->
+        <div id="adminRegisterBox" hidden>
+          <h2>Admin Registration</h2>
+          <p>Create an administrator account</p>
+
+          <form id="adminRegisterForm">
+            <label>Full Name</label>
+            <input
+              id="adminRegisterName"
+              type="text"
+              required
+              autocomplete="name"
+              placeholder="Enter full name"
+            />
+
+            <label>Username</label>
+            <input
+              id="adminRegisterUsername"
+              type="text"
+              required
+              minlength="4"
+              maxlength="30"
+              pattern="[A-Za-z0-9_]+"
+              autocomplete="username"
+              placeholder="Create username"
+            />
+
+            <label>Email Address</label>
+            <input
+              id="adminRegisterEmail"
+              type="email"
+              required
+              autocomplete="email"
+              placeholder="Enter email"
+            />
+
+            <label>Password</label>
+            <div class="password-wrapper">
+              <input
+                id="adminRegisterPassword"
+                type="password"
+                required
+                minlength="12"
+                autocomplete="new-password"
+                placeholder="Minimum 12 characters"
+              />
+              <button
+                type="button"
+                class="show-password-btn"
+                data-password="adminRegisterPassword"
+              >
+                Show
+              </button>
+            </div>
+
+            <label>Confirm Password</label>
+            <div class="password-wrapper">
+              <input
+                id="adminConfirmPassword"
+                type="password"
+                required
+                minlength="12"
+                autocomplete="new-password"
+                placeholder="Confirm password"
+              />
+              <button
+                type="button"
+                class="show-password-btn"
+                data-password="adminConfirmPassword"
+              >
+                Show
+              </button>
+            </div>
+
+            <label>Admin Security Code</label>
+            <input
+              id="adminRegisterCode"
+              type="password"
+              required
+              autocomplete="off"
+              placeholder="Enter authorized registration code"
+            />
+
+            <p class="security-notice">
+              Only authorized administrators should create admin accounts.
+            </p>
+
+            <button class="primary-btn" type="submit">Register Admin</button>
+            <p id="adminRegisterMessage" class="message"></p>
+          </form>
+
+          <button id="backToAdminLogin" class="secondary-btn" type="button">
+            Back to Admin Login
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADMIN DASHBOARD -->
+    <section id="adminDashboardSection" hidden>
+      <header class="topbar">
+        <h2>Student Help Hub - Admin</h2>
+        <button id="adminLogoutButton" class="danger-btn" type="button">
+          Logout
+        </button>
+      </header>
+
+      <main class="admin-content">
+        <h1>Admin Dashboard</h1>
+        <p>Manage your student learning platform.</p>
+
+        <!-- ADMIN STATISTICS -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <h3>Total Students</h3>
+            <h2 id="adminTotalStudents">0</h2>
+          </div>
+
+          <div class="stat-card">
+            <h3>Total Notes</h3>
+            <h2 id="adminTotalNotes">0</h2>
+          </div>
+
+          <div class="stat-card">
+            <h3>Total Tasks</h3>
+            <h2 id="adminTotalTasks">0</h2>
+          </div>
+
+          <div class="stat-card">
+            <h3>Total Subjects</h3>
+            <h2 id="adminTotalSubjects">0</h2>
+          </div>
+
+          <div class="stat-card">
+            <h3>Total Quizzes</h3>
+            <h2 id="adminTotalQuizzes">0</h2>
+          </div>
+        </div>
+
+        <!-- ADMIN MANAGEMENT CARDS -->
+        <div class="admin-grid">
+          <!-- STUDENT MANAGEMENT -->
+          <div class="admin-card">
+            <h3>Student Management</h3>
+            <p>View registered students.</p>
+            <button data-admin-action="students" type="button">
+              View Students
+            </button>
+          </div>
+
+          <!-- SUBJECT MANAGEMENT -->
+          <div class="admin-card">
+            <h3>Subject Management</h3>
+            <p>Add and manage available subjects.</p>
+
+            <button data-admin-action="add-subject" type="button">
+              Add Subject
+            </button>
+
+            <button data-admin-action="uploaded-subjects" type="button">
+              Uploaded Subjects
+            </button>
+          </div>
+
+          <!-- STUDY MATERIAL MANAGEMENT -->
+          <div class="admin-card">
+            <h3>Study Materials</h3>
+            <p>Upload and manage student learning materials.</p>
+
+            <button data-admin-action="upload-material" type="button">
+              Upload Study Material
+            </button>
+
+            <button data-admin-action="uploaded-materials" type="button">
+              View Uploaded Materials
+            </button>
+          </div>
+
+          <!-- QUIZ MANAGEMENT -->
+          <div class="admin-card">
+            <h3>Quiz Management</h3>
+            <p>Create quizzes and check student performance.</p>
+
+            <button data-admin-action="add-quiz" type="button">Add Quiz</button>
+
+            <button data-admin-action="uploaded-quizzes" type="button">
+              Uploaded Quizzes
+            </button>
+
+            <button data-admin-action="quiz-results" type="button">
+              View Quiz Results
+            </button>
+          </div>
+
+          <!-- REPORTS -->
+          <div class="admin-card">
+            <h3>Reports</h3>
+            <p>View website statistics.</p>
+            <button data-admin-action="reports" type="button">
+              View Reports
+            </button>
+          </div>
+        </div>
+
+        <!-- ADMIN DYNAMIC CONTENT AREA -->
+        <div id="adminResult" class="admin-result">
+          <h2>Welcome, Administrator!</h2>
+          <p>Select a management option above.</p>
+        </div>
+      </main>
+    </section>
+
+    <!-- STUDENT WEBSITE -->
+    <div class="app-container" hidden>
+      <header class="topbar">
+        <h2>🎓 Student Help Hub</h2>
+        <div class="top-actions">
+          <button id="themeButton">🌙 Dark Mode</button>
+          <button id="logoutButton" class="danger-btn">Logout</button>
+        </div>
+      </header>
+
+      <div class="layout">
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+          <h3>Menu</h3>
+
+          <button class="nav-link active" data-page="dashboard">
+            🏠 Dashboard
+          </button>
+          <button class="nav-link" data-page="notes">📚 Study Notes</button>
+          <button class="nav-link" data-page="bookmarks">⭐ Bookmarks</button>
+          <button class="nav-link" data-page="planner">📅 Study Planner</button>
+          <button class="nav-link" data-page="quiz">📝 Quiz Center</button>
+          <button class="nav-link" data-page="profile">👤 My Profile</button>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+          <!-- DASHBOARD -->
+          <section id="dashboard" class="page">
+            <h1>Welcome, <span id="welcomeName">Student</span>! 👋</h1>
+            <p>Welcome to your personal learning dashboard.</p>
+
+            <div class="stats-grid">
+              <div class="stat-card">
+                <h3>Total Notes</h3>
+                <h2 id="totalNotes">0</h2>
+              </div>
+
+              <div class="stat-card">
+                <h3>Bookmarks</h3>
+                <h2 id="totalBookmarks">0</h2>
+              </div>
+
+              <div class="stat-card">
+                <h3>Completed Tasks</h3>
+                <h2 id="completedTasks">0</h2>
+              </div>
+
+              <div class="stat-card">
+                <h3>Last Quiz Score</h3>
+                <h2 id="quizScore">0</h2>
+              </div>
+            </div>
+
+            <div class="welcome-card">
+              <h2>Your Learning Space</h2>
+              <p>
+                Organize your notes, complete study tasks and test your
+                knowledge.
+              </p>
+              <button class="primary-btn" data-page="notes">
+                Explore Study Notes
+              </button>
+            </div>
+          </section>
+
+          <!-- NOTES -->
+          <section id="notes" class="page" hidden>
+            <h1>Study Notes 📚</h1>
+            <p>View your learning materials.</p>
+
+            <div class="form-card" id="noteFormCard">
+              <h2 id="noteFormHeading">Add New Note</h2>
+
+              <form id="noteForm">
+                <label>Note Title</label>
+                <input
+                  id="noteTitle"
+                  type="text"
+                  required
+                  placeholder="Enter note title"
+                />
+
+                <label>Subject</label>
+                <select id="noteCategory" required>
+                  <option value="">Select Subject</option>
+                  <option>Python</option>
+                  <option>Java</option>
+                  <option>Data Structures</option>
+                  <option>Algorithms</option>
+                  <option>Mathematics</option>
+                  <option>Computer Networks</option>
+                  <option>Other</option>
+                </select>
+
+                <label>Description</label>
+                <textarea
+                  id="noteDescription"
+                  rows="4"
+                  required
+                  placeholder="Write your notes here"
+                ></textarea>
+
+                <button id="noteSubmitButton" class="primary-btn" type="submit">
+                  Add Note
+                </button>
+
+                <button
+                  id="cancelEditButton"
+                  class="secondary-btn"
+                  type="button"
+                  hidden
+                >
+                  Cancel Edit
+                </button>
+              </form>
+            </div>
+
+            <div class="filter-bar">
+              <input
+                id="globalSearch"
+                type="search"
+                placeholder="🔍 Search notes..."
+              />
+
+              <select id="categoryFilter">
+                <option value="All">All Subjects</option>
+                <option>Python</option>
+                <option>Java</option>
+                <option>Data Structures</option>
+                <option>Algorithms</option>
+                <option>Mathematics</option>
+                <option>Computer Networks</option>
+                <option>Other</option>
+              </select>
+
+              <button id="showAllNotesButton">All Notes</button>
+              <button id="showBookmarkedButton">Bookmarked Only</button>
+            </div>
+
+            <div id="notesContainer" class="card-grid"></div>
+          </section>
+
+          <!-- BOOKMARKS -->
+          <section id="bookmarks" class="page" hidden>
+            <h1>My Bookmarks ⭐</h1>
+            <p>Your saved study notes.</p>
+            <div id="bookmarkContainer" class="card-grid"></div>
+          </section>
+
+          <!-- PLANNER -->
+          <section id="planner" class="page" hidden>
+            <h1>Study Planner 📅</h1>
+            <p>Plan your daily study activities.</p>
+
+            <div class="form-card">
+              <h2>Add Study Task</h2>
+
+              <form id="taskForm">
+                <label>Task Name</label>
+                <input id="taskTitle" required placeholder="Enter task name" />
+
+                <label>Study Date</label>
+                <input id="taskDate" type="date" required />
+
+                <label>Priority</label>
+                <select id="taskPriority">
+                  <option>Low</option>
+                  <option selected>Medium</option>
+                  <option>High</option>
+                </select>
+
+                <button class="primary-btn" type="submit">Add Task</button>
+              </form>
+            </div>
+
+            <div id="taskContainer" class="card-grid"></div>
+          </section>
+
+          <!-- QUIZ -->
+          <section id="quiz" class="page" hidden>
+            <h1>Quiz Center 📝</h1>
+            <p>Test your programming knowledge.</p>
+
+            <div class="quiz-card">
+              <h2 id="question">Ready to test your knowledge?</h2>
+              <div id="answers"></div>
+              <p id="quizFeedback" class="message"></p>
+
+              <button id="startQuiz" class="primary-btn">Start Quiz</button>
+              <button id="nextQuestion" class="primary-btn" hidden>
+                Next Question
+              </button>
+              <button id="restartQuiz" class="secondary-btn" hidden>
+                Restart Quiz
+              </button>
+            </div>
+          </section>
+
+          <!-- PROFILE -->
+          <section id="profile" class="page" hidden>
+            <h1>My Profile 👤</h1>
+
+            <div class="form-card">
+              <h2>Student Information</h2>
+
+              <form id="profileForm">
+                <label>Full Name</label>
+                <input id="studentName" required />
+
+                <label>Course</label>
+                <input
+                  id="studentCourse"
+                  required
+                  placeholder="Example: B.Tech CSE"
+                />
+
+                <label>Year</label>
+                <select id="studentYear" required>
+                  <option value="">Select Year</option>
+                  <option>1st Year</option>
+                  <option>2nd Year</option>
+                  <option>3rd Year</option>
+                  <option>4th Year</option>
+                </select>
+
+                <button class="primary-btn" type="submit">Save Profile</button>
+              </form>
+
+              <div id="profileDisplay" class="profile-display"></div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- NOTE VIEW MODAL -->
+    <div id="notesModal" class="modal" aria-hidden="true">
+      <div class="modal-content">
+        <button id="closeModalButton" class="modal-close">✖</button>
+        <h2 id="modalTitle"></h2>
+        <p id="modalDescription"></p>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
